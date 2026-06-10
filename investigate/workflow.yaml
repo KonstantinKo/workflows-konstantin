@@ -1,0 +1,38 @@
+id: investigate
+version: 0.1.0-test-sample
+scope: personal
+
+requires:
+  repo: true
+  cleanWorktree: false
+  tools:
+    - git
+  agent: true
+  network: true
+  secrets: []
+
+capabilities:
+  editWorkingTree: false
+  postPrComments: false
+  pushBranch: false
+  createPr: false
+
+inputs:
+  arguments:
+    type: json
+    label: Bug report (TEST SAMPLE fabricated output)
+    description: JSON string, array, or object with the bug report. This sample workflow fabricates output.
+    required: true
+
+policies:
+  maxAgentLoops: 1
+  maxHumanQuestions: 0
+  onFailure: keep-env
+
+outputs:
+  runDir: /home/coder/.dev-env/workflows/runs/${runId}
+
+steps:
+  - id: generate-report
+    kind: agent
+    prompt: prompts/investigate.md
